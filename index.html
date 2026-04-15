@@ -107,11 +107,11 @@
       padding: 6rem 5vw 5rem;
       background: var(--white);
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 4rem;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
       align-items: center;
-      max-width: 1200px;
-      margin: 0 auto;
+      max-width: 1400px;
+      margin: 0;
     }
 
     .hero-tag {
@@ -123,15 +123,15 @@
     }
     .hero h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(2.4rem, 4.5vw, 4.2rem);
-      font-weight: 900; line-height: 1.1;
+      font-size: clamp(3.2rem, 6.5vw, 6.5rem);
+      font-weight: 900; line-height: 1.05;
       letter-spacing: -0.03em;
       animation: fadeUp 0.7s ease both;
     }
     .hero h1 em { font-style: italic; color: var(--accent); }
     .hero-sub {
-      margin-top: 1.6rem; font-size: 1rem;
-      color: var(--muted); max-width: 480px; line-height: 1.85;
+      margin-top: 1.8rem; font-size: 1.25rem;
+      color: var(--muted); max-width: 600px; line-height: 1.8;
       animation: fadeUp 0.7s 0.1s ease both;
     }
     .hero-cta {
@@ -175,7 +175,7 @@
     }
     .hero-card blockquote {
       font-family: 'Playfair Display', serif;
-      font-style: italic; font-size: 1.2rem; line-height: 1.55;
+      font-style: italic; font-size: 1.5rem; line-height: 1.55;
       color: var(--text); border-left: 3px solid var(--accent);
       padding-left: 1.2rem;
     }
@@ -186,12 +186,12 @@
     }
     .stat-num {
       font-family: 'Playfair Display', serif;
-      font-size: 2rem; font-weight: 900; color: var(--accent); line-height: 1;
+      font-size: 2.8rem; font-weight: 900; color: var(--accent); line-height: 1;
     }
     .stat-label { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; }
 
     /* ── SECTION HELPERS ── */
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 5.5rem 5vw; }
+    .wrap { max-width: 1200px; margin: 0; padding: 5.5rem 5vw; }
     .wrap-tinted { background: var(--paper); }
 
     .sec-tag {
@@ -201,7 +201,7 @@
     }
     .sec-title {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
       font-weight: 900; letter-spacing: -0.02em; line-height: 1.15;
       margin-bottom: 0.8rem; text-align: left;
     }
@@ -484,7 +484,7 @@
 
     /* ── FOOTER ── */
     footer { background: #5B0000; border-top: 3px solid #C9A84C; padding: 3.5rem 5vw 2rem; }
-    .footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 3rem; padding-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 3rem; padding-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,.1); max-width: 1400px; }
     .footer-brand p { font-size: 0.84rem; color: rgba(255,255,255,.8); line-height: 1.7; max-width: 300px; margin-top: 0.7rem; }
     .social-row { display: flex; gap: 0.6rem; margin-top: 1.2rem; }
     .social-btn { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border: 1px solid rgba(255,255,255,.4); background: transparent; color: rgba(255,255,255,.8); text-decoration: none; font-size: 0.72rem; font-weight: 700; transition: border-color 0.2s, color 0.2s; }
@@ -547,7 +547,6 @@
   <section id="home">
     <div class="hero">
       <div class="hero-left">
-        <div class="hero-tag">Institute of Freelancing</div>
         <h1>Freelancing<br/>for <em>everyone</em></h1>
         <p class="hero-sub">Tailored learning for every journey — from curious beginners to seasoned professionals building a lasting, respected career.</p>
         <div class="hero-cta">
@@ -586,7 +585,7 @@
 
   <!-- ABOUT -->
   <div class="wrap-tinted" id="about">
-    <div class="wrap" style="padding-top:5.5rem;padding-bottom:5.5rem;max-width:1100px;margin:0 auto;">
+    <div class="wrap" style="padding-top:5.5rem;padding-bottom:5.5rem;max-width:1400px;margin:0;">
       <div class="reveal">
         <div class="sec-tag">About</div>
         <h2 class="sec-title">Why iFreelance.org?</h2>
@@ -660,7 +659,7 @@
   <hr class="rule" />
 
   <!-- FOUNDER TEASER -->
-  <div id="founder" style="max-width:1100px;margin:0 auto;padding:3.5rem 5vw;">
+  <div id="founder" style="max-width:1400px;margin:0;padding:3.5rem 5vw;">
     <div class="reveal" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;">
       <div>
         <div class="sec-tag">About the Founder</div>
@@ -671,7 +670,7 @@
   </div>
 
   <hr class="rule" />
-  <div id="courses" style="max-width:1100px;margin:0 auto;padding:5.5rem 5vw;">
+  <div id="courses" style="max-width:1400px;margin:0;padding:5.5rem 5vw;">
     <div class="reveal">
       <div class="sec-tag">Teaching</div>
       <h2 class="sec-title">Empowering You to Succeed in Freelancing</h2>
@@ -744,7 +743,7 @@
 
   <hr class="rule" />
   <div class="wrap-tinted" id="research">
-    <div style="max-width:1100px;margin:0 auto;padding:5.5rem 5vw;">
+    <div style="max-width:1400px;margin:0;padding:5.5rem 5vw;">
       <div class="reveal">
         <div class="sec-tag">Research</div>
         <h2 class="sec-title">Writing & Publications</h2>
@@ -787,7 +786,7 @@
   <hr class="rule" />
 
   <!-- YOUTUBE -->
-  <div id="videos" style="max-width:1100px;margin:0 auto;padding:5.5rem 5vw;">
+  <div id="videos" style="max-width:1400px;margin:0;padding:5.5rem 5vw;">
     <div class="reveal">
       <div class="sec-tag">YouTube</div>
       <h2 class="sec-title">Free episodes — coming soon.</h2>
@@ -870,7 +869,7 @@
   </div>
 
   <hr class="rule" />
-  <div id="office-hours" style="max-width:1100px;margin:0 auto;padding:5.5rem 5vw;">
+  <div id="office-hours" style="max-width:1400px;margin:0;padding:5.5rem 5vw;">
     <div class="reveal">
       <div class="sec-tag">Office Hours</div>
       <h2 class="sec-title">Personalized Freelance Strategy Call</h2>
@@ -909,7 +908,7 @@
 
   <!-- CONTACT -->
   <div id="contact" style="background:var(--paper);border-top:1px solid var(--border);padding:5.5rem 5vw;">
-    <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:start;">
+    <div style="max-width:1400px;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:start;">
       <div class="reveal">
         <div class="sec-tag">Support</div>
         <h2 class="sec-title">Get in touch</h2>
