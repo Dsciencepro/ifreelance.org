@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iFreelance.org — Institute of Freelancing</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%238B1A1A'/%3E%3Ctext x='8' y='48' font-family='Georgia,serif' font-size='42' font-weight='900' fill='white'%3EiF%3C/text%3E%3C/svg%3E" />
+  <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%238B1A1A'/%3E%3Ctext x='8' y='48' font-family='Georgia,serif' font-size='42' font-weight='900' fill='white'%3EiF%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white:   #ffffff;
+      --paper:   #faf8f4;
+      --cream:   #f4f0e8;
+      --accent:  #c84b2f;
+      --accent2: #a83b22;
+      --gold:    #b8863a;
+      --text:    #3D1A0E;
+      --muted:   #7a6358;
+      --border:  #e2ddd5;
+      --card:    #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--white);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 64px;
+      background: #8B1A1A;
+      border-bottom: 3px solid #C9A84C;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-mark {
+      width: 38px; height: 38px;
+      background: #c84b2f;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; border: 1.5px solid rgba(255,255,255,.18);
+    }
+    .nav-logo-mark span {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px; font-weight: 900; color: #fff;
+      letter-spacing: -0.02em; line-height: 1;
+    }
+    .nav-logo-mark span em { font-style: normal; color: #E8C97A; }
+    .nav-logo-text { display: flex; flex-direction: column; gap: 2px; }
+    .nav-logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 900; letter-spacing: -0.02em;
+      color: #fff; line-height: 1;
+    }
+    .nav-logo-name span { color: #E8C97A; }
+    .nav-logo-sub {
+      font-size: 7.5px; letter-spacing: 2px; text-transform: uppercase;
+      color: rgba(255,255,255,.45);
+    }
+    .nav-links { display: flex; gap: 0; list-style: none; align-items: stretch; }
+    .nav-links a {
+      font-size: 0.8rem; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: rgba(255,255,255,.8); text-decoration: none;
+      padding: 0 1.1rem; display: flex; align-items: center;
+      border-right: 1px solid rgba(255,255,255,.1);
+      transition: background .15s, color .15s;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,.1); color: #fff; }
+    .nav-cta {
+      background: #C9A84C !important; color: #5B0000 !important;
+      font-weight: 700 !important; border-right: none !important;
+    }
+    .nav-cta:hover { opacity: .9; background: #C9A84C !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: #fff; border-radius: 2px; transition: 0.3s; }
+    .mobile-menu {
+      display: none; position: fixed; top: 64px; left: 0; right: 0;
+      background: #8B1A1A; border-bottom: 2px solid #C9A84C;
+      padding: 0.8rem 5vw 1.2rem; z-index: 199; flex-direction: column;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      display: block; padding: 0.8rem 0; font-size: 0.9rem; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: rgba(255,255,255,.8); text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,.1); transition: color 0.2s;
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover { color: #E8C97A; }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 6rem 5vw 5rem;
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); border: 1px solid var(--accent);
+      padding: 0.3rem 0.85rem; margin-bottom: 1.8rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 4.5vw, 4.2rem);
+      font-weight: 900; line-height: 1.1;
+      letter-spacing: -0.03em;
+      animation: fadeUp 0.7s ease both;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero-sub {
+      margin-top: 1.6rem; font-size: 1rem;
+      color: var(--muted); max-width: 480px; line-height: 1.85;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      padding: 0.82rem 2rem; font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem; font-weight: 500; letter-spacing: 0.04em;
+      text-decoration: none; transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1.5px solid var(--border);
+      padding: 0.82rem 2rem; font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem; font-weight: 500; letter-spacing: 0.04em;
+      text-decoration: none; transition: border-color 0.2s, color 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* Hero right card — light version */
+    .hero-right { animation: fadeUp 0.8s 0.15s ease both; }
+    .hero-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 2.8rem 2.4rem;
+      position: relative;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute; top: 10px; left: 10px; right: -10px; bottom: -10px;
+      border: 1.5px solid var(--gold); z-index: -1;
+    }
+    .hero-card-label {
+      font-size: 0.68rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem;
+    }
+    .hero-card blockquote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: 1.2rem; line-height: 1.55;
+      color: var(--text); border-left: 3px solid var(--accent);
+      padding-left: 1.2rem;
+    }
+    .hero-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.2rem; margin-top: 2rem; padding-top: 1.8rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 900; color: var(--accent); line-height: 1;
+    }
+    .stat-label { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* ── SECTION HELPERS ── */
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 5.5rem 5vw; }
+    .wrap-tinted { background: var(--paper); }
+
+    .sec-tag {
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+      display: block; text-align: left;
+    }
+    .sec-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      font-weight: 900; letter-spacing: -0.02em; line-height: 1.15;
+      margin-bottom: 0.8rem; text-align: left;
+    }
+    .sec-lead {
+      font-size: 0.98rem; color: var(--muted); max-width: 580px;
+      line-height: 1.85; text-align: left;
+    }
+
+    hr.rule { border: none; border-top: 1px solid var(--border); margin: 0 5vw; }
+
+    /* ── FOUNDER ── */
+    .founder-grid {
+      display: grid; grid-template-columns: 300px 1fr;
+      gap: 4.5rem; align-items: start; margin-top: 2.8rem;
+    }
+    .founder-card {
+      background: var(--cream); border: 1px solid var(--border);
+      padding: 2.2rem; position: relative;
+    }
+    .founder-card::before {
+      content: ''; position: absolute;
+      top: 10px; left: 10px; right: -10px; bottom: -10px;
+      border: 1.5px solid var(--gold); z-index: -1;
+    }
+    .founder-initials {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--accent); display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 900;
+      color: #fff; margin-bottom: 1.2rem;
+    }
+    .founder-name {
+      font-family: 'Playfair Display', serif; font-size: 1.2rem;
+      font-weight: 900; color: var(--text); margin-bottom: 0.2rem;
+    }
+    .founder-role {
+      font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.4rem;
+    }
+    .founder-divider { height: 1px; background: var(--border); margin: 1.2rem 0; }
+    .founder-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
+    .ftag {
+      font-size: 0.7rem; padding: 0.22rem 0.7rem; font-weight: 500;
+      background: var(--white); border: 1px solid var(--border); color: var(--muted);
+    }
+    .ftag.hi { border-color: var(--accent); color: var(--accent); }
+    .founder-stat-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.2rem;
+    }
+    .fstat { text-align: left; }
+    .fstat-num {
+      font-family: 'Playfair Display', serif; font-size: 1.6rem;
+      font-weight: 900; color: var(--accent); line-height: 1;
+    }
+    .fstat-lbl { font-size: 0.7rem; color: var(--muted); margin-top: 0.2rem; }
+    .emp-label {
+      font-size: 0.65rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem;
+    }
+    .emp-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .emp-pill {
+      font-size: 0.72rem; padding: 0.2rem 0.65rem;
+      background: var(--white); border: 1px solid var(--border); color: var(--muted);
+    }
+    /* bio right */
+    .founder-bio p { font-size: 0.95rem; color: var(--muted); line-height: 1.9; margin-bottom: 1.1rem; }
+    .founder-bio strong { color: var(--text); font-weight: 500; }
+    /* career timeline */
+    .ct-wrap { margin-top: 2rem; }
+    .ct-label {
+      font-size: 0.65rem; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;
+    }
+    .ct-grid {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      border: 1px solid var(--border); overflow: hidden;
+    }
+    .ct-step {
+      padding: 1.1rem 1rem; border-right: 1px solid var(--border);
+      background: var(--white); transition: background 0.2s;
+    }
+    .ct-step:last-child { border-right: none; background: var(--cream); }
+    .ct-step:hover { background: var(--cream); }
+    .ct-era { font-size: 0.65rem; color: var(--muted); margin-bottom: 0.3rem; letter-spacing: 0.04em; }
+    .ct-role { font-size: 0.82rem; font-weight: 500; color: var(--text); margin-bottom: 0.3rem; line-height: 1.3; }
+    .ct-tools { font-size: 0.72rem; color: var(--muted); line-height: 1.5; }
+    .ct-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--border); margin-bottom: 0.6rem;
+    }
+    .ct-step:last-child .ct-dot { background: var(--accent); }
+
+    /* ── YOUTUBE SECTION ── */
+    .yt-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1.5rem; margin-top: 2.8rem;
+    }
+    .yt-card {
+      background: var(--white); border: 1px solid var(--border);
+      transition: transform .22s, box-shadow .22s;
+      position: relative; overflow: hidden;
+    }
+    .yt-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.07); }
+    .yt-thumb {
+      width: 100%; aspect-ratio: 16/9;
+      background: var(--cream); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+    .yt-play {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: #FF0000; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 10px;
+    }
+    .yt-play::after {
+      content: ''; border-left: 18px solid #fff;
+      border-top: 11px solid transparent; border-bottom: 11px solid transparent;
+      margin-left: 4px;
+    }
+    .yt-coming { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+    .yt-body { padding: 1.2rem 1.4rem; }
+    .yt-ep { font-size: 0.68rem; color: var(--muted); margin-bottom: 0.4rem; letter-spacing: 0.05em; }
+    .yt-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; line-height: 1.35; color: var(--text); margin-bottom: 0.5rem; }
+    .yt-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.65; }
+    .yt-cta-row { margin-top: 2.4rem; text-align: left; }
+    .yt-channel-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: #FF0000; color: #fff;
+      padding: 0.75rem 1.8rem; font-size: 0.88rem; font-weight: 500;
+      text-decoration: none; letter-spacing: 0.03em;
+      transition: opacity .2s;
+    }
+    .yt-channel-btn:hover { opacity: .88; }
+
+    /* ── UDEMY CTA ── */
+    .udemy-strip {
+      background: var(--cream); border: 1px solid var(--border);
+      padding: 3rem 3.5rem; margin-top: 2.8rem;
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 2rem; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .udemy-strip::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; width: 4px; height: 100%;
+      background: #A435F0;
+    }
+    .udemy-label {
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: #A435F0; margin-bottom: 0.5rem;
+    }
+    .udemy-title {
+      font-family: 'Playfair Display', serif; font-size: 1.5rem;
+      font-weight: 900; color: var(--text); margin-bottom: 0.5rem; line-height: 1.2;
+    }
+    .udemy-sub { font-size: 0.9rem; color: var(--muted); line-height: 1.7; max-width: 520px; }
+    .udemy-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+    .udemy-badge {
+      font-size: 0.7rem; padding: 0.22rem 0.7rem;
+      background: var(--white); border: 1px solid var(--border); color: var(--muted);
+    }
+    .udemy-btn {
+      background: #A435F0; color: #fff; white-space: nowrap;
+      padding: 0.85rem 2rem; font-size: 0.88rem; font-weight: 500;
+      text-decoration: none; letter-spacing: 0.04em;
+      transition: opacity .2s; display: inline-block;
+    }
+    .udemy-btn:hover { opacity: .88; }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4.5rem; align-items: start; margin-top: 2.8rem;
+    }
+    .about-text p { font-size: 0.95rem; color: var(--muted); line-height: 1.9; margin-bottom: 1.1rem; }
+    .about-text strong { color: var(--text); font-weight: 500; }
+
+    .pillars { display: flex; flex-direction: column; gap: 1rem; }
+    .pillar {
+      display: flex; gap: 1rem; padding: 1.2rem 1.4rem;
+      background: var(--white); border: 1px solid var(--border);
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .pillar:hover { border-color: var(--accent); box-shadow: 0 4px 18px rgba(200,75,47,0.07); }
+    .pillar-icon { min-width: 2rem; padding-top: 0.1rem; }
+    .pillar-title { font-size: 0.86rem; font-weight: 500; letter-spacing: 0.02em; margin-bottom: 0.2rem; }
+    .pillar-text { font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
+
+    /* ── COURSES ── */
+    .courses-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem; margin-top: 2.8rem;
+    }
+    .course-card {
+      background: var(--white); border: 1px solid var(--border);
+      padding: 2rem; display: flex; flex-direction: column;
+      position: relative; overflow: hidden;
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+    .course-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: var(--accent); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .course-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.07); }
+    .course-card:hover::after { transform: scaleX(1); }
+
+    .badge {
+      display: inline-block; font-size: 0.68rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.22rem 0.7rem; margin-bottom: 1.1rem;
+    }
+    .badge-free { background: #e8f5ee; color: #2a7a4e; }
+    .badge-soon { background: #fef9e7; color: #a16207; }
+
+    .course-num { font-size: 0.72rem; color: var(--muted); margin-bottom: 0.35rem; letter-spacing: 0.05em; }
+    .course-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.8rem;
+    }
+    .course-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.2rem; flex: 1; }
+    .learn-list { list-style: none; margin-bottom: 1.4rem; }
+    .learn-list li {
+      font-size: 0.82rem; color: var(--muted); padding: 0.28rem 0 0.28rem 1.2rem;
+      position: relative; border-bottom: 1px solid var(--border);
+    }
+    .learn-list li:last-child { border-bottom: none; }
+    .learn-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.75rem; }
+    .course-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 1rem 0; border-top: 1px solid var(--border); margin-bottom: 1.2rem; }
+    .meta-pill { font-size: 0.73rem; color: var(--muted); background: var(--paper); padding: 0.22rem 0.7rem; }
+
+    /* ── RESEARCH ── */
+    .research-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; margin-top: 2.8rem; }
+    .research-cat-title {
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent);
+      padding-bottom: 0.8rem; border-bottom: 2px solid var(--accent); margin-bottom: 1rem;
+    }
+    .research-item { padding: 1rem 0; border-bottom: 1px solid var(--border); }
+    .research-item:last-child { border-bottom: none; }
+    .research-year { font-size: 0.7rem; color: var(--muted); margin-bottom: 0.3rem; letter-spacing: 0.05em; }
+    .research-pub-title { font-size: 0.9rem; font-weight: 500; line-height: 1.5; margin-bottom: 0.5rem; }
+    .research-link { font-size: 0.78rem; color: var(--accent); text-decoration: none; font-weight: 500; }
+    .research-link:hover { text-decoration: underline; }
+    .research-coming { font-size: 0.82rem; color: var(--muted); font-style: italic; padding: 1rem 0; }
+
+    /* ── OFFICE HOURS ── */
+    .oh-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-top: 2.8rem; }
+    .oh-steps { display: flex; flex-direction: column; gap: 1rem; }
+    .oh-step {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1.2rem 1.4rem; background: var(--white); border: 1px solid var(--border);
+    }
+    .oh-step-num {
+      font-family: 'Playfair Display', serif; font-size: 1.4rem;
+      font-weight: 900; color: var(--accent); min-width: 2rem; line-height: 1;
+    }
+    .oh-step-title { font-size: 0.86rem; font-weight: 500; margin-bottom: 0.2rem; }
+    .oh-step-text { font-size: 0.8rem; color: var(--muted); }
+
+    .form-card { background: var(--cream); border: 1px solid var(--border); padding: 2.2rem; }
+    .form-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .form-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.5rem; }
+    .form-field { margin-bottom: 1rem; }
+    .form-field label { display: block; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.35rem; }
+    .form-field input, .form-field textarea, .form-field select {
+      width: 100%; background: var(--white); border: 1px solid var(--border);
+      padding: 0.65rem 0.9rem; font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem; color: var(--text); outline: none;
+      transition: border-color 0.2s; appearance: none; border-radius: 0;
+    }
+    .form-field input:focus, .form-field textarea:focus, .form-field select:focus { border-color: var(--accent); }
+    .form-field textarea { resize: vertical; min-height: 90px; }
+    .btn-submit {
+      width: 100%; background: var(--accent); color: #fff; border: none;
+      padding: 0.85rem; font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 500; cursor: pointer;
+      transition: background 0.2s; margin-top: 0.5rem; letter-spacing: 0.04em;
+    }
+    .btn-submit:hover { background: var(--accent2); }
+
+    /* ── FOOTER ── */
+    footer { background: #5B0000; border-top: 3px solid #C9A84C; padding: 3.5rem 5vw 2rem; }
+    .footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 3rem; padding-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .footer-brand p { font-size: 0.84rem; color: rgba(255,255,255,.8); line-height: 1.7; max-width: 300px; margin-top: 0.7rem; }
+    .social-row { display: flex; gap: 0.6rem; margin-top: 1.2rem; }
+    .social-btn { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border: 1px solid rgba(255,255,255,.4); background: transparent; color: rgba(255,255,255,.8); text-decoration: none; font-size: 0.72rem; font-weight: 700; transition: border-color 0.2s, color 0.2s; }
+    .social-btn:hover { border-color: #E8C97A; color: #E8C97A; }
+    .footer-col-title { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,.9); margin-bottom: 1rem; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-links a { font-size: 0.84rem; color: rgba(255,255,255,.78); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: #E8C97A; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 1.8rem; flex-wrap: wrap; gap: 0.5rem; font-size: 0.78rem; color: rgba(255,255,255,.55); }
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero { grid-template-columns: 1fr; padding: 3.5rem 5vw 3rem; gap: 2.5rem; }
+      .hero-right { display: none; }
+      .about-grid, .research-cols, .oh-grid, .founder-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .ct-grid { grid-template-columns: 1fr 1fr; }
+      .yt-grid { grid-template-columns: 1fr; }
+      .udemy-strip { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#home" class="nav-logo"><div class="nav-logo-mark"><span>i<em>F</em></span></div><div class="nav-logo-text"><div class="nav-logo-name">i<span>Freelance</span>.org</div><div class="nav-logo-sub">Institute of Freelancing</div></div></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#office-hours">Office Hours</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#courses" onclick="closeMenu()">Courses</a>
+    <a href="#research" onclick="closeMenu()">Research</a>
+    <a href="#videos" onclick="closeMenu()">Videos</a>
+    <a href="#office-hours" onclick="closeMenu()">Office Hours</a>
+    <a href="#contact" onclick="closeMenu()">Contact →</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero">
+      <div class="hero-left">
+        <div class="hero-tag">Institute of Freelancing</div>
+        <h1>Freelancing<br/>for <em>everyone</em></h1>
+        <p class="hero-sub">Tailored learning for every journey — from curious beginners to seasoned professionals building a lasting, respected career.</p>
+        <div class="hero-cta">
+          <a href="#courses" class="btn-primary">Explore Courses</a>
+          <a href="#about" class="btn-outline">Our Mission</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="hero-card-label">Our Conviction</div>
+          <blockquote>"Freelancing is not a side-gig or a fallback — it's a viable, sustainable career for those who commit to strategy, skill, and persistence."</blockquote>
+          <div class="hero-stats">
+            <div>
+              <div class="stat-num">300+</div>
+              <div class="stat-label">Projects on Upwork</div>
+            </div>
+            <div>
+              <div class="stat-num">1:1</div>
+              <div class="stat-label">Personalized Calls</div>
+            </div>
+            <div>
+              <div class="stat-num">18+</div>
+              <div class="stat-label">Years in the Field</div>
+            </div>
+            <div>
+              <div class="stat-num">Top 3%</div>
+              <div class="stat-label">On Upwork Globally</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ABOUT -->
+  <div class="wrap-tinted" id="about">
+    <div class="wrap" style="padding-top:5.5rem;padding-bottom:5.5rem;max-width:1100px;margin:0 auto;">
+      <div class="reveal">
+        <div class="sec-tag">About</div>
+        <h2 class="sec-title">Why iFreelance.org?</h2>
+        <p class="sec-lead">Let's start dispelling myths, together.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>Welcome to iFreelance.org, where we believe freelancing is not just a side-gig or a fallback — it's a <strong>viable, sustainable career path</strong> for those who commit to strategy, skill, and persistence.</p>
+          <p>Too often, freelancing is dismissed as "unstable" or "too risky." Yes — there is uncertainty in landing projects, especially early on. But that risk is not a verdict; it's a challenge to be navigated, not a barrier.</p>
+          <p>With the right mindset, clear strategies, and continuous learning, I want to help you transform that uncertainty into <strong>growth, sustainability, stability — and ultimately, success.</strong></p>
+          <p>We don't promise instant miracles. But what we promise is accountability, roadmaps, and the conviction that freelancing can be a stable, respected, and rewarding career for those who equip themselves to play the long game.</p>
+        </div>
+        <div class="pillars reveal">
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#c84b2f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 22 C4 22 7 8 14 6 C21 4 24 14 24 14"/>
+                <path d="M14 6 L13 2 M14 6 L17 3"/>
+                <circle cx="24" cy="14" r="2.5" fill="#c84b2f" stroke="none"/>
+                <path d="M8 22 L20 22"/>
+                <path d="M6 22 L4 25 M22 22 L24 25"/>
+                <path d="M11 14 C11 14 13 17 16 15"/>
+              </svg>
+            </div>
+            <div><div class="pillar-title">Demystify the Journey</div><div class="pillar-text">Show how freelancers can build systems to find clients, win projects, and manage finances.</div></div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#c84b2f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 21 L12 16"/>
+                <path d="M5 19 L9 23 L7 25 L3 21 Z"/>
+                <path d="M12 16 L16 8 L20 5 L23 8 L20 12 L12 16 Z"/>
+                <path d="M20 5 L23 8"/>
+                <circle cx="16.5" cy="11.5" r="1.5" fill="#c84b2f" stroke="none"/>
+                <path d="M18 14 L22 18" stroke-width="1.1"/>
+              </svg>
+            </div>
+            <div><div class="pillar-title">Sharpen Your Tools</div><div class="pillar-text">Teach the skills, habits, and frameworks that elevate average freelancers into dependable professionals.</div></div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#c84b2f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10" cy="9" r="3.5"/>
+                <circle cx="19" cy="9" r="3.5"/>
+                <path d="M3 22 C3 17 7 15 10 15"/>
+                <path d="M25 22 C25 17 21 15 19 15"/>
+                <path d="M10 15 C12 13 16 13 19 15"/>
+                <path d="M10 22 C10 18.5 14 17 14 17 C14 17 18 18.5 18 22" stroke-dasharray="2 1.5"/>
+              </svg>
+            </div>
+            <div><div class="pillar-title">Community & Support</div><div class="pillar-text">Through peer learning, feedback loops, and shared resources, you'll gain strength from collective progress.</div></div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#c84b2f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 20 C7 20 8 14 11 12 C13 10.5 15 13 17 11 C19 9 20 5 24 4"/>
+                <path d="M21 4 L24 4 L24 7"/>
+                <path d="M4 24 L24 24"/>
+                <path d="M8 24 L8 21" stroke-width="1.1"/>
+                <path d="M13 24 L13 18" stroke-width="1.1"/>
+                <path d="M18 24 L18 15" stroke-width="1.1"/>
+              </svg>
+            </div>
+            <div><div class="pillar-title">Foster Long-Term Thinking</div><div class="pillar-text">Focus not just on the next gig, but on building a trajectory — stacking wins, reputations, and recurring income.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule" />
+
+  <!-- FOUNDER TEASER -->
+  <div id="founder" style="max-width:1100px;margin:0 auto;padding:3.5rem 5vw;">
+    <div class="reveal" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;">
+      <div>
+        <div class="sec-tag">About the Founder</div>
+        <h2 class="sec-title" style="margin-bottom:0.4rem;">Coming soon.</h2>
+        <p class="sec-lead">A practitioner with 18+ years in the field, 300+ projects on Upwork, and a career built by following the market — not a textbook. More shortly.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule" />
+  <div id="courses" style="max-width:1100px;margin:0 auto;padding:5.5rem 5vw;">
+    <div class="reveal">
+      <div class="sec-tag">Teaching</div>
+      <h2 class="sec-title">Empowering You to Succeed in Freelancing</h2>
+      <p class="sec-lead">Whether you're just starting out or looking to improve your results, these courses guide you step by step.</p>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card reveal">
+        <span class="badge badge-free">Free</span>
+        <div class="course-num">Course 101</div>
+        <h3 class="course-title">Freelancing Fundamentals: Is Freelancing Right for Me?</h3>
+        <p class="course-desc">Curious about freelancing but unsure if it's the right fit? Designed for anyone considering a shift — student, professional, or curious explorer.</p>
+        <ul class="learn-list">
+          <li>Pros and cons of freelancing</li>
+          <li>Key mindsets and skills needed for success</li>
+          <li>Assess if freelancing matches your lifestyle</li>
+          <li>Q&A and real-world exercises included</li>
+        </ul>
+        <div class="course-meta">
+          <span class="meta-pill">⏱ 2 hours</span>
+          <span class="meta-pill">📅 Weekend sessions</span>
+          <span class="meta-pill">👤 No experience needed</span>
+        </div>
+        <a href="#contact" class="btn-primary" style="text-align:center;">Register — It's Free</a>
+      </div>
+      <div class="course-card reveal" style="transition-delay:0.1s;">
+        <span class="badge badge-soon">Coming Soon</span>
+        <div class="course-num">Course 201</div>
+        <h3 class="course-title">Landing Your First Client: Strategy & Execution</h3>
+        <p class="course-desc">Move from "I want to freelance" to winning your first paying project. Proven strategies, real-world templates, and hands-on guidance.</p>
+        <ul class="learn-list">
+          <li>Identify high-value markets and platforms</li>
+          <li>Build a portfolio with zero prior experience</li>
+          <li>Write proposals that convert</li>
+        </ul>
+        <div class="course-meta"><span class="meta-pill">📅 Enrollment opening soon</span></div>
+        <a href="#contact" class="btn-outline" style="text-align:center;display:block;">Express Interest</a>
+      </div>
+      <div class="course-card reveal" style="transition-delay:0.2s;">
+        <span class="badge badge-soon">Coming Soon</span>
+        <div class="course-num">Course 301</div>
+        <h3 class="course-title">Scaling Up: From Freelancer to Micro-Agency</h3>
+        <p class="course-desc">For established freelancers ready to break through income ceilings. Productise services, build recurring revenue, grow beyond solo.</p>
+        <ul class="learn-list">
+          <li>Productise your skills into scalable packages</li>
+          <li>Build retainers and recurring revenue</li>
+          <li>When and how to bring on collaborators</li>
+        </ul>
+        <div class="course-meta"><span class="meta-pill">📅 Enrollment opening soon</span></div>
+        <a href="#contact" class="btn-outline" style="text-align:center;display:block;">Express Interest</a>
+      </div>
+    </div>
+
+    <!-- UDEMY CTA -->
+    <div class="udemy-strip reveal">
+      <div>
+        <div class="udemy-label">Coming soon on</div>
+        <div class="udemy-title">Our courses are coming to Udemy</div>
+        <div class="udemy-sub">Structured courses with Udemy's certificate of completion, lifetime access, and Q&A support — launching soon. Express your interest and we'll notify you the moment they go live.</div>
+        <div class="udemy-badges">
+          <span class="udemy-badge">🎓 Certificate of completion</span>
+          <span class="udemy-badge">📱 Learn on any device</span>
+          <span class="udemy-badge">♾️ Lifetime access</span>
+          <span class="udemy-badge">💬 Q&A support</span>
+        </div>
+      </div>
+      <a href="#contact" class="udemy-btn">Notify me →</a>
+    </div>
+
+  </div>
+
+  <hr class="rule" />
+  <div class="wrap-tinted" id="research">
+    <div style="max-width:1100px;margin:0 auto;padding:5.5rem 5vw;">
+      <div class="reveal">
+        <div class="sec-tag">Research</div>
+        <h2 class="sec-title">Writing & Publications</h2>
+        <p class="sec-lead">My writing organized by publication type and year. For questions, use the <a href="#contact" style="color:var(--accent);font-weight:500;">contact form</a>.</p>
+      </div>
+      <div class="research-cols">
+        <div class="reveal">
+          <div class="research-cat-title">Whitepapers</div>
+          <div class="research-item">
+            <div class="research-year">2025</div>
+            <div class="research-pub-title">High Value Markets for Freelancers — 2025 Edition</div>
+            <a href="https://www.slideshare.net/slideshow/high-value-markets-for-freelancers-2025-pdf/283997918" target="_blank" class="research-link">Download PDF ↗</a>
+          </div>
+          <div class="research-item">
+            <div class="research-year">2026</div>
+            <div class="research-coming">Coming soon…</div>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="research-cat-title">Opinion & Articles</div>
+          <div class="research-item">
+            <div class="research-year">2024</div>
+            <div class="research-pub-title">Experience or Exaggeration? The Truth About Those 10 Years</div>
+            <a href="https://www.linkedin.com/pulse/years-hours-experience-whats-real-metric-counts-ashish-mishra-sswqc/" target="_blank" class="research-link">Read on LinkedIn ↗</a>
+          </div>
+          <div class="research-item">
+            <div class="research-year">2014</div>
+            <div class="research-pub-title">The Two Revolutions Breaking Illusion: Freelancing and Analytics</div>
+            <a href="https://www.linkedin.com/pulse/20140614182041-21774058-the-two-revolutions-breaking-illusion-freelancing-and-analytics/" target="_blank" class="research-link">Read on LinkedIn ↗</a>
+          </div>
+          <div class="research-item">
+            <div class="research-year">2025–26</div>
+            <div class="research-coming">Freelance mindset & making freelancing a career — coming soon</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule" />
+
+  <!-- YOUTUBE -->
+  <div id="videos" style="max-width:1100px;margin:0 auto;padding:5.5rem 5vw;">
+    <div class="reveal">
+      <div class="sec-tag">YouTube</div>
+      <h2 class="sec-title">Free episodes — coming soon.</h2>
+      <p class="sec-lead">Short, practical videos on building a freelance career — no fluff, straight from 18+ years in the field. Subscribe to be notified when we go live.</p>
+    </div>
+    <div class="yt-grid">
+      <div class="yt-card reveal">
+        <div class="yt-thumb">
+          <div class="yt-play"></div>
+          <div class="yt-coming">Coming soon</div>
+        </div>
+        <div class="yt-body">
+          <div class="yt-ep">Episode 01</div>
+          <div class="yt-title">Is Freelancing Really for You? The Honest Answer</div>
+          <div class="yt-desc">Before you quit your job or sign up on Upwork — watch this. The mindset check nobody talks about.</div>
+        </div>
+      </div>
+      <div class="yt-card reveal" style="transition-delay:.1s;">
+        <div class="yt-thumb">
+          <div class="yt-play"></div>
+          <div class="yt-coming">Coming soon</div>
+        </div>
+        <div class="yt-body">
+          <div class="yt-ep">Episode 02</div>
+          <div class="yt-title">Why Your Upwork Profile Gets Zero Views</div>
+          <div class="yt-desc">The most common profile mistakes — and exactly how to fix them so clients actually find you.</div>
+        </div>
+      </div>
+      <div class="yt-card reveal" style="transition-delay:.2s;">
+        <div class="yt-thumb">
+          <div class="yt-play"></div>
+          <div class="yt-coming">Coming soon</div>
+        </div>
+        <div class="yt-body">
+          <div class="yt-ep">Episode 03</div>
+          <div class="yt-title">How to Price Yourself Without Underselling</div>
+          <div class="yt-desc">The pricing framework I used to go from beginner rates to Top Rated Plus — without scaring clients away.</div>
+        </div>
+      </div>
+      <div class="yt-card reveal" style="transition-delay:.05s;">
+        <div class="yt-thumb">
+          <div class="yt-play"></div>
+          <div class="yt-coming">Coming soon</div>
+        </div>
+        <div class="yt-body">
+          <div class="yt-ep">Episode 04</div>
+          <div class="yt-title">Writing Proposals That Actually Get Read</div>
+          <div class="yt-desc">Most proposals fail in the first two lines. Here is the structure that wins projects consistently.</div>
+        </div>
+      </div>
+      <div class="yt-card reveal" style="transition-delay:.15s;">
+        <div class="yt-thumb">
+          <div class="yt-play"></div>
+          <div class="yt-coming">Coming soon</div>
+        </div>
+        <div class="yt-body">
+          <div class="yt-ep">Episode 05</div>
+          <div class="yt-title">From One-Off Projects to Recurring Income</div>
+          <div class="yt-desc">How to turn a single client into a long-term relationship — the retention strategies that built my practice.</div>
+        </div>
+      </div>
+      <div class="yt-card reveal" style="transition-delay:.25s;">
+        <div class="yt-thumb">
+          <div class="yt-play"></div>
+          <div class="yt-coming">Coming soon</div>
+        </div>
+        <div class="yt-body">
+          <div class="yt-ep">Episode 06</div>
+          <div class="yt-title">Reading the Market — The Skill That Outlasts Every Tool</div>
+          <div class="yt-desc">How I evolved from market researcher to AI consultant by following demand — not certificates.</div>
+        </div>
+      </div>
+    </div>
+    <div class="yt-cta-row reveal">
+      <a href="https://www.youtube.com/@ifreelanceorg" target="_blank" class="yt-channel-btn">
+        <svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M19.6 2.2A2.5 2.5 0 0017.8.4C16.3 0 10 0 10 0S3.7 0 2.2.4A2.5 2.5 0 00.4 2.2C0 3.7 0 7 0 7s0 3.3.4 4.8a2.5 2.5 0 001.8 1.8C3.7 14 10 14 10 14s6.3 0 7.8-.4a2.5 2.5 0 001.8-1.8C20 10.3 20 7 20 7s0-3.3-.4-4.8z" fill="#fff"/><path d="M8 10l5.2-3L8 4v6z" fill="#FF0000"/></svg>
+        Subscribe — be the first to know
+      </a>
+    </div>
+  </div>
+
+  <hr class="rule" />
+  <div id="office-hours" style="max-width:1100px;margin:0 auto;padding:5.5rem 5vw;">
+    <div class="reveal">
+      <div class="sec-tag">Office Hours</div>
+      <h2 class="sec-title">Personalized Freelance Strategy Call</h2>
+      <p class="sec-lead">Ready to discuss your freelance career goals one-on-one? Get direct, customized guidance on pricing, client acquisition, portfolio reviews, and business strategy.</p>
+    </div>
+    <div class="oh-grid">
+      <div>
+        <div class="oh-steps">
+          <div class="oh-step reveal"><div class="oh-step-num">01</div><div><div class="oh-step-title">Fill out the form</div><div class="oh-step-text">Tell me what you'd like to discuss and suggest a few times that work for you.</div></div></div>
+          <div class="oh-step reveal"><div class="oh-step-num">02</div><div><div class="oh-step-title">Confirm via email</div><div class="oh-step-text">We'll confirm the best time and send you a Zoom link and calendar invite.</div></div></div>
+          <div class="oh-step reveal"><div class="oh-step-num">03</div><div><div class="oh-step-title">Get personalized guidance</div><div class="oh-step-text">Direct, tailored advice for exactly where you are in your freelancing journey.</div></div></div>
+        </div>
+      </div>
+      <div class="form-card reveal">
+        <div class="form-title">Book a Strategy Call</div>
+        <div class="form-sub">Flexible scheduling · Zoom · Personalized advice</div>
+        <div class="form-field"><label>Your Name</label><input type="text" id="f-name" placeholder="e.g. Priya Sharma" /></div>
+        <div class="form-field"><label>Email Address</label><input type="email" id="f-email" placeholder="you@example.com" /></div>
+        <div class="form-field">
+          <label>Topic</label>
+          <select id="f-topic">
+            <option value="">Select a topic…</option>
+            <option>Getting started with freelancing</option>
+            <option>Finding & landing clients</option>
+            <option>Pricing my services</option>
+            <option>Portfolio & profile review</option>
+            <option>Building recurring income</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-field"><label>Preferred Times (suggest 2–3 slots)</label><textarea id="f-times" placeholder="e.g. Weekday evenings IST, or Saturdays after 10 AM…"></textarea></div>
+        <button class="btn-submit" onclick="submitForm()">Request a Call →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="contact" style="background:var(--paper);border-top:1px solid var(--border);padding:5.5rem 5vw;">
+    <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:start;">
+      <div class="reveal">
+        <div class="sec-tag">Support</div>
+        <h2 class="sec-title">Get in touch</h2>
+        <p class="sec-lead">Have a question about a course, want to collaborate, or just want to say hello? Fill in the form and we'll get back to you within 48 hours.</p>
+        <div style="margin-top:2.5rem;display:flex;flex-direction:column;gap:1.2rem;">
+          <div style="display:flex;align-items:flex-start;gap:1rem;padding:1.2rem 1.4rem;background:var(--white);border:1px solid var(--border);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <div><div style="font-size:0.86rem;font-weight:500;color:var(--text);margin-bottom:0.2rem;">Course enquiries</div><div style="font-size:0.8rem;color:var(--muted);">Questions about content, access, or registration</div></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:1rem;padding:1.2rem 1.4rem;background:var(--white);border:1px solid var(--border);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+            <div><div style="font-size:0.86rem;font-weight:500;color:var(--text);margin-bottom:0.2rem;">General support</div><div style="font-size:0.8rem;color:var(--muted);">Anything else — we read every message</div></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:1rem;padding:1.2rem 1.4rem;background:var(--white);border:1px solid var(--border);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <div><div style="font-size:0.86rem;font-weight:500;color:var(--text);margin-bottom:0.2rem;">Partnerships & collaborations</div><div style="font-size:0.8rem;color:var(--muted);">Corporate training, guest sessions, media</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="form-card reveal">
+        <div class="form-title">Send us a message</div>
+        <div class="form-sub">We'll respond within 48 hours · No spam, ever</div>
+        <div class="form-field"><label>Your Name</label><input type="text" id="c-name" placeholder="e.g. Rahul Sharma" /></div>
+        <div class="form-field"><label>Email Address</label><input type="email" id="c-email" placeholder="you@example.com" /></div>
+        <div class="form-field">
+          <label>Subject</label>
+          <select id="c-subject">
+            <option value="">Select a topic…</option>
+            <option>Course enquiry</option>
+            <option>Office hours / strategy call</option>
+            <option>Udemy / YouTube notification</option>
+            <option>Corporate training</option>
+            <option>Partnership or collaboration</option>
+            <option>General support</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-field"><label>Message</label><textarea id="c-message" placeholder="Tell us how we can help…" style="min-height:110px;"></textarea></div>
+        <button class="btn-submit" onclick="submitContact()">Send message →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#home" class="nav-logo"><div class="nav-logo-mark"><span>i<em>F</em></span></div><div class="nav-logo-text"><div class="nav-logo-name">i<span>Freelance</span>.org</div><div class="nav-logo-sub">Institute of Freelancing</div></div></a>
+        <p>Institute of Freelancing — empowering individuals to build sustainable, respected freelancing careers through strategy, skill, and persistence.</p>
+        <div class="social-row">
+          <a class="social-btn" href="http://twitter.com" target="_blank">𝕏</a>
+          <a class="social-btn" href="http://linkedin.com" target="_blank">in</a>
+          <a class="social-btn" href="http://instagram.com" target="_blank">ig</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#founder">Founder</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#videos">Videos</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#office-hours">Office Hours</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <ul class="footer-links">
+          <li><a href="#contact">Get in touch</a></li>
+          <li><a href="#courses">Register for a Course</a></li>
+          <li><a href="#office-hours">Book a Strategy Call</a></li>
+          <li><a href="#contact">General enquiries</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2023–2026 iFreelance.org · Institute of Freelancing</span>
+      <span>Freelancing for everyone.</span>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+    function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    function submitContact() {
+      const name = document.getElementById('c-name').value.trim();
+      const email = document.getElementById('c-email').value.trim();
+      const subject = document.getElementById('c-subject').value;
+      const message = document.getElementById('c-message').value.trim();
+      if (!name || !email) { alert('Please fill in your name and email.'); return; }
+      const s = encodeURIComponent('iFreelance.org Enquiry: ' + (subject || 'General'));
+      const b = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nSubject: ' + subject + '\n\nMessage:\n' + message);
+      window.location.href = 'mailto:ifreelance.org@gmail.com?subject=' + s + '&body=' + b;
+    }
+    function submitForm() {
+      const name = document.getElementById('f-name').value.trim();
+      const email = document.getElementById('f-email').value.trim();
+      const topic = document.getElementById('f-topic').value;
+      const times = document.getElementById('f-times').value.trim();
+      if (!name || !email) { alert('Please fill in your name and email.'); return; }
+      const s = encodeURIComponent('Office Hours Request: ' + (topic || 'General'));
+      const b = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nTopic: ' + topic + '\nPreferred Times: ' + times);
+      window.location.href = 'mailto:ifreelance.org@gmail.com?subject=' + s + '&body=' + b;
+    }
+  </script>
+</body>
+</html>
