@@ -1,0 +1,10 @@
+{# Reusable lead form. Needs: lf_title, lf_sub, lf_topic, lf_button #}
+<div class="form-card" id="enrol">
+  <div class="form-title">{{ lf_title }}</div>
+  <div class="form-sub">{{ lf_sub }}</div>
+  <div class="form-field"><label>Your Name</label><input type="text" id="lm-name" autocomplete="name" /></div>
+  <div class="form-field"><label>Email Address</label><input type="email" id="lm-email" autocomplete="email" placeholder="you@example.com" /></div>
+  <input type="hidden" id="lm-topic" value="{{ lf_topic }}" />
+  <input type="text" id="hp-lead_magnet" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true" />
+  <button class="btn-submit" onclick="submitLead('lead_magnet',this)">{{ lf_button }}</button>
+</div>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id={{ settings.google_tag_id }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}iFreelance.org | Freelancing Courses, Research & Career Guidance{% endblock %}</title>
+  <meta name="description" content="{% block description %}Learn freelancing from a practitioner with 18+ years of experience and 300+ projects completed. Courses, research, office hours, and practical guidance for building a sustainable freelance career.{% endblock %}" />
+  <meta name="author" content="Ashish Mishra" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="{{ canonical }}" />
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}" />
+  <meta property="og:url" content="{{ canonical }}" />
+  <meta property="og:title" content="{{ self.title() }}" />
+  <meta property="og:description" content="{{ self.description() }}" />
+  <meta property="og:site_name" content="iFreelance.org" />
+  {% block og_image %}{% endblock %}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ self.title() }}" />
+  <meta name="twitter:description" content="{{ self.description() }}" />
+  <meta name="theme-color" content="#8B1A1A" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%238B1A1A'/%3E%3Ctext x='8' y='48' font-family='Georgia,serif' font-size='42' font-weight='900' fill='white'%3EiF%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css?v={{ asset_version }}" />
+  <script type="application/ld+json">{{ org_jsonld|safe }}</script>
+  {% block jsonld %}{% endblock %}
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="/#home" class="nav-logo"><div class="nav-logo-mark"><span>i<em>F</em></span></div><div class="nav-logo-text"><div class="nav-logo-name">i<span>Freelance</span>.org</div><div class="nav-logo-sub">Institute of Freelancing</div></div></a>
+    <ul class="nav-links">
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#courses">Courses</a></li>
+      <li><a href="/#research">Research</a></li>
+      <li><a href="/#videos">Videos</a></li>
+      <li><a href="/articles">Articles</a></li>
+      <li><a href="/#office-hours">Office Hours</a></li>
+      <li><a href="/#contact" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/#about" onclick="closeMenu()">About</a>
+    <a href="/#courses" onclick="closeMenu()">Courses</a>
+    <a href="/#research" onclick="closeMenu()">Research</a>
+    <a href="/#videos" onclick="closeMenu()">Videos</a>
+    <a href="/articles" onclick="closeMenu()">Articles</a>
+    <a href="/#office-hours" onclick="closeMenu()">Office Hours</a>
+    <a href="/#contact" onclick="closeMenu()">Contact →</a>
+  </div>
+
+  {% block content %}{% endblock %}
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/#home" class="nav-logo"><div class="nav-logo-mark"><span>i<em>F</em></span></div><div class="nav-logo-text"><div class="nav-logo-name">i<span>Freelance</span>.org</div><div class="nav-logo-sub">Institute of Freelancing</div></div></a>
+        <p>Institute of Freelancing — empowering individuals to build sustainable, respected freelancing careers through strategy, skill, and persistence.</p>
+        <div class="social-row">
+          {% if settings.youtube_url %}<a class="social-btn" href="{{ settings.youtube_url }}" target="_blank" rel="noopener" aria-label="YouTube">▶</a>{% endif %}
+          {% if settings.linkedin_url %}<a class="social-btn" href="{{ settings.linkedin_url }}" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>{% endif %}
+          {% if settings.x_url %}<a class="social-btn" href="{{ settings.x_url }}" target="_blank" rel="noopener" aria-label="X">𝕏</a>{% endif %}
+          {% if settings.instagram_url %}<a class="social-btn" href="{{ settings.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram">ig</a>{% endif %}
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#founder">Founder</a></li>
+          <li><a href="/#courses">Courses</a></li>
+          <li><a href="/videos">Videos</a></li>
+          <li><a href="/articles">Articles</a></li>
+          <li><a href="/#research">Research</a></li>
+          <li><a href="/#office-hours">Office Hours</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <ul class="footer-links">
+          <li><a href="/#contact">Get in touch</a></li>
+          <li><a href="/#courses">Register for a Course</a></li>
+          <li><a href="/#office-hours">Book a Strategy Call</a></li>
+          <li><a href="/#contact">General enquiries</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2023–{{ year }} iFreelance.org · Institute of Freelancing</span>
+      <span>Freelancing for everyone.</span>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+    function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Track clicks on sales buttons in GA4
+    document.addEventListener('click', function (e) {
+      const a = e.target.closest('.track-cta');
+      if (a) gtag('event', 'cta_click', { cta: a.dataset.cta || '', link_url: a.href || '', page_path: location.pathname });
+    });
+
+    // Forms save leads to the iFreelance Google Sheet
+    const FORMS = {
+      contact: { name: 'c-name', email: 'c-email', topic: 'c-subject', message: 'c-message' },
+      office_hours: { name: 'f-name', email: 'f-email', topic: 'f-topic', message: 'f-times' },
+      lead_magnet: { name: 'lm-name', email: 'lm-email', topic: 'lm-topic' }
+    };
+    async function submitLead(form, btn) {
+      const ids = FORMS[form], val = id => { const el = id && document.getElementById(id); return el ? el.value.trim() : ''; };
+      const data = { form: form, name: val(ids.name), email: val(ids.email), topic: val(ids.topic), message: val(ids.message),
+                     page: location.pathname, website: val('hp-' + form) };
+      if (!data.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) { alert('Please fill in your name and a valid email.'); return; }
+      const p = new URLSearchParams(location.search);
+      ['utm_source','utm_medium','utm_campaign'].forEach(k => data[k] = p.get(k) || sessionStorage.getItem(k) || '');
+      const label = btn.textContent; btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+        if (!r.ok) throw new Error();
+        gtag('event', 'generate_lead', { form_name: form, topic: data.topic, page_path: location.pathname });
+        btn.textContent = 'Thank you — we will be in touch ✓';
+        Object.values(ids).forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      } catch (err) {
+        btn.disabled = false; btn.textContent = label;
+        alert('Sorry, that did not go through. Please email {{ settings.contact_email }} directly.');
+      }
+    }
+    (function () { try { const p = new URLSearchParams(location.search);
+      ['utm_source','utm_medium','utm_campaign'].forEach(k => { if (p.get(k)) sessionStorage.setItem(k, p.get(k)); }); } catch (e) {} })();
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

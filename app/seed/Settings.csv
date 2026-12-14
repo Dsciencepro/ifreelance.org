@@ -1,0 +1,9 @@
+key,value,notes
+youtube_url,https://www.youtube.com/@ifreelanceorg,Your channel link (Subscribe buttons)
+youtube_channel_id,,Channel ID starting UC… — new uploads then appear on the site automatically
+contact_email,ifreelance.org@gmail.com,Shown if a form fails
+udemy_url,,"When set, the Udemy button goes here instead of 'Notify me'"
+google_tag_id,GTM-N9ZJLC7Q,Google Analytics tag — leave as is
+linkedin_url,,Footer icon (blank = hidden)
+x_url,,Footer icon (blank = hidden)
+instagram_url,,Footer icon (blank = hidden)

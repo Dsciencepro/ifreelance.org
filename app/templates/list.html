@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} | iFreelance.org{% endblock %}
+{% block description %}{{ lead }}{% endblock %}
+{% block content %}
+  <main class="detail">
+    <div class="crumbs"><a href="/">Home</a> / {{ heading }}</div>
+    <h1 class="detail-title">{{ heading }}</h1>
+    <p class="sec-lead">{{ lead }}</p>
+    {% if kind == 'videos' %}
+    <div class="yt-grid">
+      {% for v in items %}
+      <a class="yt-card" href="/videos/{{ v.slug }}" style="text-decoration:none;display:block;">
+        <div class="yt-thumb" style="background:#000 url('https://i.ytimg.com/vi/{{ v.youtube_id }}/hqdefault.jpg') center/cover;"><div class="yt-play"></div></div>
+        <div class="yt-body">{% if v.episode %}<div class="yt-ep">{{ v.episode }}</div>{% endif %}<div class="yt-title">{{ v.title }}</div><div class="yt-desc">{{ v.short }}</div></div>
+      </a>
+      {% else %}<p class="research-coming">Videos are on their way — <a href="{{ settings.youtube_url }}" target="_blank" rel="noopener">subscribe on YouTube</a>.</p>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="art-grid">
+      {% for a in items %}
+      <a class="art-card" href="/articles/{{ a.slug }}">{% if a.date %}<div class="art-date">{{ a.date }}</div>{% endif %}<div class="art-title">{{ a.title }}</div><div class="art-sum">{{ a.summary }}</div><div class="art-more">Read →</div></a>
+      {% else %}<p class="research-coming">The first articles are coming soon.</p>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </main>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ v.title }} | iFreelance.org{% endblock %}
+{% block description %}{{ v.short }}{% endblock %}
+{% block og_type %}video.other{% endblock %}
+{% block og_image %}<meta property="og:image" content="https://i.ytimg.com/vi/{{ v.youtube_id }}/hqdefault.jpg" />{% endblock %}
+{% block jsonld %}<script type="application/ld+json">{{ v.jsonld|safe }}</script>{% endblock %}
+{% block content %}
+  <main class="detail">
+    <div class="crumbs"><a href="/">Home</a> / <a href="/videos">Videos</a></div>
+    <div class="detail-narrow" style="max-width:960px;">
+      {% if v.episode %}<div class="yt-ep">{{ v.episode }}</div>{% endif %}
+      <h1 class="detail-title">{{ v.title }}</h1>
+      <div class="video-wrap">
+        <iframe src="https://www.youtube-nocookie.com/embed/{{ v.youtube_id }}?rel=0" title="{{ v.title }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      {% if v.description_html %}<div class="prose">{{ v.description_html|safe }}</div>{% endif %}
+      <p style="margin-top:1rem;"><a href="https://www.youtube.com/watch?v={{ v.youtube_id }}" target="_blank" rel="noopener" class="research-link track-cta" data-cta="watch_on_youtube">Watch on YouTube ↗</a></p>
+      {% if v.course %}
+      <div class="cta-box">
+        <div class="sec-tag">Go deeper</div>
+        <div class="cta-box-title">{{ v.course.title }}</div>
+        <p>{{ v.course.summary }}</p>
+        <a href="/courses/{{ v.course.slug }}" class="btn-primary track-cta" data-cta="video_to_course:{{ v.course.slug }}">See the course →</a>
+      </div>
+      {% else %}
+      {% set lf_title = "Get new episodes by email" %}{% set lf_sub = "We will let you know when the next video and course open." %}
+      {% set lf_topic = "Video updates (from: " ~ v.title ~ ")" %}{% set lf_button = "Notify me →" %}
+      <div style="margin-top:3rem;max-width:520px;">{% include "_leadform.html" %}</div>
+      {% endif %}
+    </div>
+  </main>
+{% endblock %}

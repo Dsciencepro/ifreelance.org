@@ -1,0 +1,6 @@
+flask==3.1.*
+gunicorn==23.*
+markdown==3.*
+requests==2.*
+google-auth==2.*
+google-api-python-client==2.*

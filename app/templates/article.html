@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ a.title }} | iFreelance.org{% endblock %}
+{% block description %}{{ a.summary }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block jsonld %}<script type="application/ld+json">{{ a.jsonld|safe }}</script>{% endblock %}
+{% block content %}
+  <main class="detail">
+    <div class="crumbs"><a href="/">Home</a> / <a href="/articles">Articles</a></div>
+    <article class="detail-narrow">
+      {% if a.date %}<div class="art-date">{{ a.date }} · Ashish Mishra</div>{% endif %}
+      <h1 class="detail-title">{{ a.title }}</h1>
+      {% if a.summary %}<p class="sec-lead">{{ a.summary }}</p>{% endif %}
+      <div class="prose">{{ a.body_html|safe }}</div>
+      {% if a.external_url %}<p style="margin-top:1.5rem;"><a href="{{ a.external_url }}" target="_blank" rel="noopener" class="research-link">Also on {{ a.external_host }} ↗</a></p>{% endif %}
+      {% if a.course %}
+      <div class="cta-box">
+        <div class="sec-tag">Take the next step</div>
+        <div class="cta-box-title">{{ a.course.title }}</div>
+        <p>{{ a.course.summary }}</p>
+        <a href="/courses/{{ a.course.slug }}" class="btn-primary track-cta" data-cta="article_to_course:{{ a.course.slug }}">See the course →</a>
+      </div>
+      {% else %}
+      {% set lf_title = "Get new guides by email" %}{% set lf_sub = "One practical email when something new is published. No spam." %}
+      {% set lf_topic = "Newsletter (from article: " ~ a.title ~ ")" %}{% set lf_button = "Subscribe →" %}
+      <div style="margin-top:3rem;max-width:520px;">{% include "_leadform.html" %}</div>
+      {% endif %}
+    </article>
+  </main>
+{% endblock %}
