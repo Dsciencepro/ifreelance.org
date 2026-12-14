@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ifreelance.org/sitemap.xml
+Sitemap: https://www.ifreelance.org/sitemap.xml
